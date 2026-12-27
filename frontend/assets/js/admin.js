@@ -1,6 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const API = "http://127.0.0.1:8000/api/v1/admin";
+import { API_BASE } from "./config.js";
+const API = `${API_BASE}/admin`;;
 // Use the PUBLISHABLE key here, never the secret key.
 export const supabase = createClient("https://djluvloiwdvulvmdumdo.supabase.co", "sb_publishable_WiXmkTHVwr8B-fGSbWQmIg_0WaaTByo");
 const $ = (id) => document.getElementById(id);

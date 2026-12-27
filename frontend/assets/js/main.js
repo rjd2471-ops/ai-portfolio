@@ -1,5 +1,6 @@
 import "./premium.js";
-const API = "http://127.0.0.1:8000/api/v1"; // change when you deploy
+import { API_BASE } from "./config.js";
+const API = API_BASE;
 const ROOT = new URL("../../", import.meta.url);
 const main = document.querySelector("main");
 const page = main.dataset.page;

@@ -1,4 +1,5 @@
-const URL_CHAT = "http://127.0.0.1:8000/api/v1/chat";
+import { API_BASE } from "./config.js";
+const URL_CHAT = `${API_BASE}/chat`;
 let sessionId = null;
 
 document.body.insertAdjacentHTML("beforeend", `
