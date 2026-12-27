@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #111318; color: #18181b; font: 10pt/1.4 Calibri, "Segoe UI", sans-serif; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: center; padding: 1rem; color: #fafafa; }
+.toolbar a { color: #93c5fd; }
+button { font: inherit; cursor: pointer; }
+.toolbar button { padding: 0.5rem 1.2rem; border: 0; border-radius: 99px; background: #3b82f6; color: #fff; }
+
+#sheet { display: grid; grid-template-columns: 65mm 1fr; width: 210mm; min-height: 296mm; max-width: 100%; margin: 0 auto 2rem; background: #fff; }
+aside { padding: 10mm 6mm; background: #eef2f7; overflow-wrap: anywhere; }
+.body { padding: 10mm 8mm; }
+.photo { display: block; width: 42mm; height: 42mm; margin: 0 auto 4mm; border-radius: 50%; object-fit: cover; object-position: center top; }
+h1 { font-size: 20pt; line-height: 1.1; margin-bottom: 1mm; }
+h2 { margin: 4mm 0 2mm; border-bottom: 1.5px solid #1d4ed8; color: #1d4ed8; font-size: 11pt; text-transform: uppercase; }
+.body > :first-child h2, .body > h2:first-child { margin-top: 0; }
+h3 { font-size: 10.5pt; }
+a { color: #1d4ed8; text-decoration: none; }
+.contact { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+aside .contact { flex-direction: column; gap: 1mm; margin-top: 3mm; }
+.entry { position: relative; margin-bottom: 2.5mm; padding-right: 4mm; break-inside: avoid; }
+.meta { color: #52525b; }
+.hide { position: absolute; top: 0; right: 0; border: 0; background: none; color: #a1a1aa; }
+
+#sheet.plain { display: block; padding: 6mm; }
+.plain aside { padding: 0; background: none; }
+.plain .body { padding: 0; }
+.plain .photo { display: none; }
+.plain aside .contact { flex-direction: row; }
+
+@media (max-width: 800px) { #sheet { grid-template-columns: 1fr; min-height: 0; } }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar, .hide { display: none; }
+  #sheet { grid-template-columns: 65mm 1fr; width: 210mm; margin: 0; }
+  #sheet.plain { padding: 10mm; }
+}

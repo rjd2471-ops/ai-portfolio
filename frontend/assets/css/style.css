@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&display=swap");
+
+:root {
+  --bg: #09090b;
+  --bg2: #111318;
+  --border: #27272a;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --blue: #3b82f6;
+  --blue-hover: #60a5fa;
+  --pad: clamp(1.25rem, 6vw, 6rem);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 1.0625rem/1.65 "Instrument Sans", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 3rem 0 1rem; }
+a { color: var(--text); text-underline-offset: 0.3em; transition: color 0.2s; }
+a:hover { color: var(--blue-hover); }
+:focus-visible { outline: 2px solid var(--blue-hover); outline-offset: 4px; }
+
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding: 1rem var(--pad); background: #09090bdd; backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+header a { text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+nav a[aria-current] { color: var(--blue-hover); }
+main { padding: 3rem var(--pad) 5rem; min-height: 75vh; }
+footer { padding: 2rem var(--pad); border-top: 1px solid var(--border); color: var(--muted); }
+
+.hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3rem; min-height: 80vh; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > div, .hero img { position: relative; animation: rise 0.9s both; }
+.hero img { width: min(100%, 25rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12rem 12rem 1rem 1rem; box-shadow: 0 0 6rem #3b82f650; animation-delay: 0.2s; }
+.muted { color: var(--muted); max-width: 65ch; }
+.button { display: inline-block; margin-top: 2rem; padding: 0.7rem 1.4rem; border-radius: 99px; background: var(--blue); color: var(--bg); font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--blue-hover); color: var(--bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
+.item { background: var(--bg2); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; transition: border-color 0.25s; }
+.item:hover { border-color: var(--blue); }
+.item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem; }
+.links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+.content { white-space: pre-wrap; max-width: 70ch; margin-top: 1.5rem; }
+input { width: min(100%, 24rem); margin: 1.5rem 0; padding: 0.75rem 1rem; background: var(--bg2); color: var(--text); border: 1px solid var(--border); border-radius: 0.5rem; font: inherit; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+@media (max-width: 800px) { .hero { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Campus background behind the hero */
+.hero { isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -3rem calc(-1 * var(--pad)) 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, transparent 60%, var(--bg)),
+    linear-gradient(90deg, #09090bf2 35%, #09090b99),
+    radial-gradient(circle at 80% 40%, #3b82f655, transparent 60%),
+    url("../images/campus.webp") center / cover;
+}
+
+/* Soft light that follows the cursor on cards */
+.item:hover {
+  background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 50%), #3b82f626, transparent), var(--bg2);
+}
+
+/* Scroll effects, only for visitors who allow motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .item {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 3;
+      background: var(--blue);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+@keyframes appear { from { opacity: 0; translate: 0 2rem; } }
+@keyframes progress { from { transform: scaleX(0); } }
+
+/* Tighter spacing on phones */
+@media (max-width: 800px) {
+  main { padding-block: 2rem 3rem; }
+  h2 { margin-top: 2rem; }
+  .hero::before { inset-block-start: -2rem; }
+  .hero img { align-self: center; width: min(100%, 20rem); }
+}
+
+.hero h3 { margin: 1.75rem 0 0.75rem; }
+.hero img { object-position: center top; }

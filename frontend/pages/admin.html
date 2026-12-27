@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin</title>
+  <style>
+  #manage label { display: block; margin-top: 0.75rem; }
+  #manage textarea, #manage select, #manage input:not([type="checkbox"]) {
+    display: block; width: min(100%, 40rem); margin: 0.25rem 0;
+    padding: 0.6rem; background: var(--bg2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 0.5rem; font: inherit;
+  }
+</style>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+</head>
+<body>
+  <main>
+    <h1>Admin</h1>
+    <p id="status" role="status"></p>
+    <form id="login">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button>Log in</button>
+    </form>
+    <section id="panel" hidden>
+      <form id="upload">
+        <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+        <button>Upload</button>
+      </form>
+      <ul id="files"></ul>
+      <section id="manage"></section>
+      <br><br><br>
+      <p><a href="../resume.html?edit">Edit résumé copy</a></p>
+      <button id="logout">Log out</button>
+    </section>
+  </main>
+  <script type="module" src="../assets/js/admin.js"></script>
+  <script type="module" src="../assets/js/manage.js"></script>
+</body>
+</html>
