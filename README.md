@@ -2,7 +2,7 @@
 
 A portfolio website with an AI assistant and a private dashboard for updating content without editing code.
 
-**Live site:** coming soon
+**Live site:** rajveer-ai-portfolio.vercel.app
 
 ## What you can do
 - **Visitors:** view projects and a live résumé, and ask the AI about my work.
